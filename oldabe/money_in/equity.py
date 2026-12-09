@@ -94,8 +94,8 @@ def calculate_incoming_attribution(
 
 
 def renormalize(attributions, target_proportion):
-    """ Normalize attributions to total to target_proportion
-    instead of 1. """
+    """Normalize attributions to total to target_proportion
+    instead of 1."""
     for email in attributions:
         # renormalize to reflect dilution
         attributions[email] *= target_proportion
@@ -123,9 +123,7 @@ def dilute_attributions(incoming_attribution, attributions):
     ) + incoming_attribution.share
 
 
-def handle_investment(
-    itemized_payment, attributions, price, prior_valuation
-):
+def handle_investment(itemized_payment, attributions, price, prior_valuation):
     """
     For "attributable" payments (the default), we determine
     if some portion of it counts as an investment in the project. If it does,

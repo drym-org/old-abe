@@ -419,6 +419,7 @@ def _print_accounting_files(index):
     with open("./abe/advances.txt") as f:
         print(f"[{index}] Advances are:\n{f.read()}")
 
+
 # verify if any tests need to be added for ensuring valuation excludes instruments, etc. (see remark below)
 # Also ensure that valuation stuff is working and correctly excludes Old Abe and other instruments
 # commit changes
@@ -440,11 +441,14 @@ def _print_accounting_files(index):
 #   And just "divide fairly among" all payable contributors would probably work
 #   even though the share is zero?
 
+
 class TestAdvancesModeling:
 
     @time_machine.travel(datetime(1985, 10, 26, 1, 24), tick=False)
     @patch('oldabe.models.default_commit_hash', return_value='abcd123')
-    def test_fair_payouts_after_advances_reach_steady_state(self, mock_git_rev, abe_fs):
+    def test_fair_payouts_after_advances_reach_steady_state(
+        self, mock_git_rev, abe_fs
+    ):
         # one payment, one unpayable contributor
         # make the contributor payable
         # process some payments and see what happens to the advances
@@ -480,12 +484,34 @@ class TestAdvancesModeling:
         # achieve the correct distributions upon reaching this steady state)
         contributor_emails = ["sid", "jair", "ariana"]
         advances = AdvancesRepo()
-        d = Distribution(**{k: decimal_to_fraction(v) for k, v in Tally([(a.email, a.amount) for a in advances if a.email in contributor_emails]).items()}).distribute(100)
+        d = Distribution(
+            **{
+                k: decimal_to_fraction(v)
+                for k, v in Tally(
+                    [
+                        (a.email, a.amount)
+                        for a in advances
+                        if a.email in contributor_emails
+                    ]
+                ).items()
+            }
+        ).distribute(100)
         assert 49.9 <= d["sid"] <= 50.1
         assert 29.9 <= d["jair"] <= 30.1
         assert 19.9 <= d["ariana"] <= 20.1
 
-        d = Distribution(**{k: decimal_to_fraction(v) for k, v in Tally([(a.email, a.amount) for a in advances if a.email not in contributor_emails]).items()}).distribute(6)
+        d = Distribution(
+            **{
+                k: decimal_to_fraction(v)
+                for k, v in Tally(
+                    [
+                        (a.email, a.amount)
+                        for a in advances
+                        if a.email not in contributor_emails
+                    ]
+                ).items()
+            }
+        ).distribute(6)
         assert 0.9 <= d["old abe"] <= 1.1
         assert 4.9 <= d["DIA"] <= 5.1
 
@@ -494,12 +520,34 @@ class TestAdvancesModeling:
         # since there was no unpayable instrument)
         contributor_emails = ["sid", "jair", "ariana"]
         transactions = TransactionsRepo()
-        d = Distribution(**{k: decimal_to_fraction(v) for k, v in Tally([(t.email, t.amount) for t in transactions if t.email in contributor_emails]).items()}).distribute(100)
+        d = Distribution(
+            **{
+                k: decimal_to_fraction(v)
+                for k, v in Tally(
+                    [
+                        (t.email, t.amount)
+                        for t in transactions
+                        if t.email in contributor_emails
+                    ]
+                ).items()
+            }
+        ).distribute(100)
         assert 49.9 <= d["sid"] <= 50.1
         assert 29.9 <= d["jair"] <= 30.1
         assert 19.9 <= d["ariana"] <= 20.1
 
-        d = Distribution(**{k: decimal_to_fraction(v) for k, v in Tally([(t.email, t.amount) for t in transactions if t.email not in contributor_emails]).items()}).distribute(6)
+        d = Distribution(
+            **{
+                k: decimal_to_fraction(v)
+                for k, v in Tally(
+                    [
+                        (t.email, t.amount)
+                        for t in transactions
+                        if t.email not in contributor_emails
+                    ]
+                ).items()
+            }
+        ).distribute(6)
         assert 0.9 <= d["old abe"] <= 1.1
         assert 4.9 <= d["DIA"] <= 5.1
 

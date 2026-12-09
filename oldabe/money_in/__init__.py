@@ -7,7 +7,6 @@ from ..accounting import (
     assert_attributions_normalized,
 )
 from ..tally import Tally
-from ..constants import ACCOUNTING_ZERO
 from ..distribution import Distribution
 from ..models import (
     Advance,
@@ -165,15 +164,15 @@ def process_payment(payment, instruments, contributors):
         Distribution(attributions),
     )
     # do we need to keep track of fees_paid_out here?
-    fees_paid_out = sum(t.amount for t in transactions if t.email in instruments.keys())
-    itemized_payment = (
-        ItemizedPayment(
-            payment.email,
-            fees_paid_out,
-            payment.amount - fees_paid_out,
-            payment.attributable,
-            payment.file,
-        )
+    fees_paid_out = sum(
+        t.amount for t in transactions if t.email in instruments.keys()
+    )
+    itemized_payment = ItemizedPayment(
+        payment.email,
+        fees_paid_out,
+        payment.amount - fees_paid_out,
+        payment.attributable,
+        payment.file,
     )
 
     if payment.attributable:

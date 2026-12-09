@@ -24,7 +24,8 @@ def draw_down_advances(
         )
         for email, payable_amount in distribution.without(
             unpayable_contributors
-        ).without((None, ))
+        )
+        .without((None,))
         .distribute(available_amount)
         .items()
         if email in advance_totals and advance_totals[email] > ACCOUNTING_ZERO
@@ -55,7 +56,8 @@ def advance_payments(
                 amount=amount,
                 payment_file=payment_file,
             )
-            for email, amount in distribution.without(unpayable_contributors).without((None,))
+            for email, amount in distribution.without(unpayable_contributors)
+            .without((None,))
             .distribute(redistribution_pot)
             .items()
         ]

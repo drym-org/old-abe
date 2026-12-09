@@ -41,7 +41,9 @@ class TestCalculateIncomingInvestment:
         prior_itemized_payments = [
             ItemizedPayment(email, 0, prior_contribution, True, 'dummy.file')
         ]
-        itemized = ItemizedPayment(email, 0, incoming_amount, True, 'dummy.file')
+        itemized = ItemizedPayment(
+            email, 0, incoming_amount, True, 'dummy.file'
+        )
         result = calculate_incoming_investment(
             price, itemized, prior_itemized_payments
         )

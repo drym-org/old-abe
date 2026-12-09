@@ -1,7 +1,6 @@
 import csv
 import dataclasses
 import os
-import re
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, Generic, Iterable, Iterator, List, Type, TypeVar
